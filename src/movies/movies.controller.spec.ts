@@ -75,7 +75,6 @@ describe("MoviesController (Integration)", () => {
   });
 
   describe("GET /movies/search", () => {
-    // C1: Sin filtros debe retornar 200 y llamar con {}
     it("C1 - GET /movies/search debe retornar 200 y llamar a service.search con {}", async () => {
       mockMoviesService.search.mockResolvedValue([]);
 
@@ -87,7 +86,6 @@ describe("MoviesController (Integration)", () => {
       expect(mockMoviesService.search).toHaveBeenCalledWith({});
     });
 
-    // C2: Filtro por género
     it('C2 - GET /movies/search?genre=drama debe llamar a service.search con { genre: "drama" }', async () => {
       mockMoviesService.search.mockResolvedValue([]);
 
@@ -98,7 +96,6 @@ describe("MoviesController (Integration)", () => {
       expect(mockMoviesService.search).toHaveBeenCalledWith({ genre: "drama" });
     });
 
-    // C3: Filtros con números (validar conversión de tipo)
     it("C3 - GET /movies/search?year=2010&minRating=8.5 debe llamar con números (no strings)", async () => {
       mockMoviesService.search.mockResolvedValue([]);
 
@@ -112,7 +109,6 @@ describe("MoviesController (Integration)", () => {
       });
     });
 
-    // C4: Género inválido debe retornar 422
     it("C4 - GET /movies/search?genre=invalid debe retornar 422 con mensaje de error", async () => {
       const response = await request(app.getHttpServer())
         .get("/movies/search?genre=invalid")
@@ -121,7 +117,6 @@ describe("MoviesController (Integration)", () => {
       expect(response.body.message).toBeDefined();
     });
 
-    // C5: Año fuera de rango debe retornar 422
     it("C5 - GET /movies/search?year=1500 debe retornar 422 con mensaje de error", async () => {
       const response = await request(app.getHttpServer())
         .get("/movies/search?year=1500")
@@ -130,7 +125,6 @@ describe("MoviesController (Integration)", () => {
       expect(response.body.message).toBeDefined();
     });
 
-    // C6: minRating fuera de rango debe retornar 422
     it("C6 - GET /movies/search?minRating=11 debe retornar 422 con mensaje de error", async () => {
       const response = await request(app.getHttpServer())
         .get("/movies/search?minRating=11")
