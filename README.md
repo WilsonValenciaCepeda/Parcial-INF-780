@@ -176,3 +176,6 @@ test/
 | `npm run test:e2e`  | Ejecuta pruebas end-to-end                   |
 | `npm run lint`      | Ejecuta el linter con corrección automática  |
 | `npm run format`    | Formatea el código con Prettier              |
+"" 
+"## Nuevo Endpoint" 
+"GET /movies/search - Buscar pel�culas con filtros (genre, year, minRating)" 
