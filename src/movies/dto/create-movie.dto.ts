@@ -8,18 +8,18 @@ import {
   Max,
   MaxLength,
   IsOptional,
-} from 'class-validator';
-import { ApiProperty, ApiPropertyOptional } from '@nestjs/swagger';
-import { Genre } from '../entities/movie.entity';
+} from "class-validator";
+import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
+import { Genre } from "../entities/movie.entity";
 
 export class CreateMovieDto {
-  @ApiProperty({ example: 'Inception', maxLength: 255 })
+  @ApiProperty({ example: "Inception", maxLength: 255 })
   @IsString()
   @IsNotEmpty()
   @MaxLength(255)
   title: string;
 
-  @ApiProperty({ example: 'Christopher Nolan', maxLength: 150 })
+  @ApiProperty({ example: "Christopher Nolan", maxLength: 150 })
   @IsString()
   @IsNotEmpty()
   @MaxLength(150)
@@ -41,7 +41,7 @@ export class CreateMovieDto {
   @Max(10)
   rating: number;
 
-  @ApiPropertyOptional({ example: 'A thief who steals corporate secrets...' })
+  @ApiPropertyOptional({ example: "A thief who steals corporate secrets..." })
   @IsString()
   @IsOptional()
   synopsis?: string;
